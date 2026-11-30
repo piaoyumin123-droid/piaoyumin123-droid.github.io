@@ -50,6 +50,7 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
+    /* 网页浏览顶部悬浮控制条（打印隐藏） */
     .toolbar {
       position: sticky;
       top: 0;
@@ -103,6 +104,7 @@
       gap: 20px;
     }
 
+    /* 严格 A4 固定尺寸单页容器 */
     .sheet {
       width: 210mm;
       height: 297mm;
@@ -123,6 +125,7 @@
       break-after: auto;
     }
 
+    /* 建筑银灰细网格装饰顶条 */
     .sheet::before {
       content: "";
       position: absolute;
@@ -217,6 +220,7 @@
       padding: 11px 13px;
     }
 
+    /* 第 1 页：KPI 4 宫格 */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -244,6 +248,7 @@
       margin-top: 3px;
     }
 
+    /* 表格样式 */
     table {
       width: 100%;
       border-collapse: collapse;
@@ -268,6 +273,7 @@
       color: var(--muted);
     }
 
+    /* 第 2 页：2x2 iPhone 真机展示 */
     .shots-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -321,6 +327,7 @@
       margin-top: 3px;
     }
 
+    /* 第 3 页 / 第 4 页 两栏网格 */
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -412,6 +419,7 @@
 </head>
 <body>
 
+  <!-- 网页端悬浮工具条 -->
   <div class="toolbar no-print">
     <div style="font-size: 13px; font-weight: 600;">
       朴喻民 · 求职作品集 <span style="color:#9E6367; margin: 0 6px;">|</span> 爱宝乐园 PWA
@@ -427,6 +435,7 @@
 
   <div class="pages-wrap">
 
+    <!-- ==================== PAGE 1: 项目总览与产品策略 ==================== -->
     <section id="p1" class="sheet">
       <div>
         <div class="sheet-header">
@@ -434,6 +443,7 @@
           <span>朴喻民 · 成均馆大学 经营学 (Business Administration)</span>
         </div>
 
+        <!-- 封面标题区 -->
         <div style="margin-bottom: 14px;">
           <div style="display:flex; gap:8px; align-items:center; margin-bottom:7px;">
             <span class="badge badge-rose">产品设计 × 全栈实现</span>
@@ -452,6 +462,7 @@
           </div>
         </div>
 
+        <!-- 4 格量化指标 -->
         <div class="kpi-grid">
           <div class="kpi-card">
             <div class="kpi-num font-editorial" style="color:#9E6367;">95%+</div>
@@ -471,6 +482,7 @@
           </div>
         </div>
 
+        <!-- 市场洞察与定位 -->
         <div style="margin-bottom: 14px;">
           <div class="section-title">01 需求洞察与差异化定位（不重造 IM，聚焦沉淀与陪伴）</div>
           <div class="grid-2">
@@ -493,6 +505,7 @@
           </div>
         </div>
 
+        <!-- 商业与技术选型 ROI 表 -->
         <div>
           <div class="section-title">02 方案选型与成本 ROI 评估（为什么选择 PWA + Hono）</div>
           <table>
@@ -535,6 +548,7 @@
       </div>
     </section>
 
+    <!-- ==================== PAGE 2: 核心产品界面实拍（4 屏真机） ==================== -->
     <section id="p2" class="sheet">
       <div style="display:flex; flex-direction:column; flex:1;">
         <div class="sheet-header">
@@ -550,9 +564,10 @@
         </div>
 
         <div class="shots-grid">
+          <!-- Screen 1: 我们 -->
           <div class="shot-item">
             <div class="phone-frame">
-              <img data-shot="home" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="首页我们看板" />
+              <img src="assets/shot_home.png" alt="首页我们看板" />
             </div>
             <div class="shot-desc">
               <span class="badge badge-rose" style="margin-bottom:5px;">Tab 01 · 我们</span>
@@ -565,9 +580,10 @@
             </div>
           </div>
 
+          <!-- Screen 2: 食记 -->
           <div class="shot-item">
             <div class="phone-frame">
-              <img data-shot="meals" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="食记拍立得打卡" />
+              <img src="assets/shot_meals.png" alt="食记拍立得打卡" />
             </div>
             <div class="shot-desc">
               <span class="badge" style="margin-bottom:5px;">Tab 02 · 食记</span>
@@ -581,9 +597,10 @@
             </div>
           </div>
 
+          <!-- Screen 3: 时光 -->
           <div class="shot-item">
             <div class="phone-frame">
-              <img data-shot="timeline" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="时光编年录时间轴" />
+              <img src="assets/shot_timeline.png" alt="时光编年录时间轴" />
             </div>
             <div class="shot-desc">
               <span class="badge badge-rose" style="margin-bottom:5px;">Tab 03 · 时光</span>
@@ -596,9 +613,10 @@
             </div>
           </div>
 
+          <!-- Screen 4: 一起 -->
           <div class="shot-item">
             <div class="phone-frame">
-              <img data-shot="checklist" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="一起共享清单" />
+              <img src="assets/shot_checklist.png" alt="一起共享清单" />
             </div>
             <div class="shot-desc">
               <span class="badge badge-sage" style="margin-bottom:5px;">Tab 04 · 一起</span>
@@ -620,6 +638,7 @@
       </div>
     </section>
 
+    <!-- ==================== PAGE 3: 系统架构、跨境攻坚与视觉迭代 ==================== -->
     <section id="p3" class="sheet">
       <div>
         <div class="sheet-header">
@@ -627,6 +646,7 @@
           <span>系统架构 · 跨境接口容错 · 视觉演进</span>
         </div>
 
+        <!-- 矢量系统架构图 -->
         <div style="margin-bottom: 12px;">
           <div class="section-title">04 全栈技术架构（Web Standards 驱动，支持零成本云端迁移）</div>
           <div class="card" style="padding: 10px 12px; background: #FFFFFF;">
@@ -636,6 +656,7 @@
                   <path d="M 0 1 L 8 5 L 0 9 z" fill="#5E626B"/>
                 </marker>
               </defs>
+              <!-- Client Box -->
               <rect x="10" y="16" width="215" height="142" rx="12" fill="#F2F3F5" stroke="#D5D7DE" stroke-width="1.2"/>
               <text x="117" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#18191B">PWA 客户端 (iPhone Safari)</text>
               <rect x="24" y="48" width="187" height="24" rx="6" fill="#FFFFFF" stroke="#E2E3E8"/>
@@ -646,9 +667,11 @@
               <text x="117" y="124" text-anchor="middle" font-size="10.5" fill="#9E6367">Service Worker + Manifest (全屏)</text>
               <text x="117" y="148" text-anchor="middle" font-size="9.5" fill="#8E939E">Vite 6 构建 · 产物 ~89 KB gzip</text>
 
+              <!-- Arrow 1 -->
               <line x1="225" y1="87" x2="268" y2="87" stroke="#5E626B" stroke-width="1.5" marker-end="url(#arrow)"/>
               <text x="246" y="79" text-anchor="middle" font-size="9" fill="#5E626B">REST</text>
 
+              <!-- Server Box -->
               <rect x="272" y="16" width="205" height="142" rx="12" fill="#FAFAFB" stroke="#1C1D20" stroke-width="1.4"/>
               <text x="374" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#18191B">Hono 轻量化 API 网关</text>
               <rect x="286" y="48" width="177" height="24" rx="6" fill="#F2F3F5" stroke="#E2E3E8"/>
@@ -659,14 +682,17 @@
               <text x="374" y="124" text-anchor="middle" font-size="10.5" fill="#4F5D57">serveStatic 静态资源与图片服务</text>
               <text x="374" y="148" text-anchor="middle" font-size="9.5" fill="#8E939E">兼容 Node.js 与 Cloudflare Workers</text>
 
+              <!-- Arrows 2 & 3 -->
               <line x1="477" y1="54" x2="522" y2="45" stroke="#5E626B" stroke-width="1.5" marker-end="url(#arrow)"/>
               <line x1="477" y1="120" x2="522" y2="128" stroke="#5E626B" stroke-width="1.5" marker-end="url(#arrow)"/>
 
+              <!-- Storage Box -->
               <rect x="526" y="16" width="224" height="64" rx="10" fill="#F2F3F5" stroke="#D5D7DE"/>
               <text x="638" y="36" text-anchor="middle" font-size="11.5" font-weight="700" fill="#18191B">持久化数据与媒体存储</text>
               <text x="638" y="54" text-anchor="middle" font-size="10" fill="#5E626B">Node 24 SQLite (6 张表) / Cloudflare D1</text>
               <text x="638" y="70" text-anchor="middle" font-size="10" fill="#5E626B">本地磁盘 uploads/ → Cloudflare R2</text>
 
+              <!-- External Services Box -->
               <rect x="526" y="94" width="224" height="64" rx="10" fill="#F2EBEB" stroke="#E2D6D7"/>
               <text x="638" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9E6367">外部实时服务（零强制绑卡）</text>
               <text x="638" y="132" text-anchor="middle" font-size="10" fill="#5E626B">Open-Meteo 天气 · BigDataCloud 反查</text>
@@ -675,6 +701,7 @@
           </div>
         </div>
 
+        <!-- 核心技术攻坚与视觉迭代 -->
         <div class="grid-2" style="margin-bottom: 12px;">
           <div class="card">
             <div style="font-weight:700; font-size:12px; color:#18191B; margin-bottom:5px;">难点攻坚 ①：中韩跨境网络与地图兜底</div>
@@ -695,6 +722,7 @@
           </div>
         </div>
 
+        <!-- 数据表与接口概览 -->
         <div>
           <div class="section-title">05 数据库实体设计（6 张 SQLite 核心表）</div>
           <table>
@@ -748,6 +776,7 @@
       </div>
     </section>
 
+    <!-- ==================== PAGE 4: 安全架构、工程方法论与个人复盘 ==================== -->
     <section id="p4" class="sheet">
       <div>
         <div class="sheet-header">
@@ -755,6 +784,7 @@
           <span>公网安全架构 · 工程方法论 · 岗位能力映射</span>
         </div>
 
+        <!-- 公网安全 4 道防线 -->
         <div style="margin-bottom: 14px;">
           <div class="section-title">06 公网部署安全方案设计（零额外成本的四道隐私防线）</div>
           <div class="grid-2">
@@ -785,6 +815,7 @@
           </div>
         </div>
 
+        <!-- SDD 规范驱动开发复盘 -->
         <div style="margin-bottom: 14px;">
           <div class="section-title">07 规范驱动开发（SDD）与 AI 协同交付流程</div>
           <div class="card">
@@ -811,6 +842,7 @@
           </div>
         </div>
 
+        <!-- 能力迁移与岗位匹配 + 联系卡片 -->
         <div>
           <div class="section-title">08 经管视角复盘与岗位胜任力迁移</div>
           <div class="card" style="background: #F2F3F5; margin-bottom: 12px;">
@@ -826,6 +858,7 @@
             </div>
           </div>
 
+          <!-- 底部联系名片 -->
           <div style="background:#1C1D20; color:#FAFAFB; border-radius:14px; padding:13px 16px; display:flex; justify-content:space-between; align-items:center;">
             <div>
               <div class="font-editorial" style="font-size:16px; font-weight:700;">朴喻民 · 作品集完结</div>
@@ -849,9 +882,5 @@
     </section>
 
   </div>
-<script src="assets/shot_home.js"></script>
-<script src="assets/shot_meals.js"></script>
-<script src="assets/shot_timeline.js"></script>
-<script src="assets/shot_checklist.js"></script>
 </body>
 </html>
