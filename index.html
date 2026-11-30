@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>朴喻民 · 作品集｜爱宝乐园 跨境双人 PWA 产品与全栈实现</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    :root {
+      --bg-canvas: #E8E9EC;
+      --paper: #FAFAFB;
+      --surface: #F2F3F5;
+      --ink: #18191B;
+      --muted: #5E626B;
+      --subtle: #8E939E;
+      --border: #E2E3E8;
+      --rose: #9E6367;
+      --rose-soft: #F2EBEB;
+      --sage: #4F5D57;
+      --sage-soft: #EAEFED;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-canvas);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-editorial {
+      font-family: Georgia, "Songti SC", "STSong", "Noto Serif SC", serif;
+      letter-spacing: -0.01em;
+    }
+
+    .font-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(24, 25, 27, 0.92);
+      backdrop-filter: blur(10px);
+      color: #FAFAFB;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .toolbar-links {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .toolbar a {
+      color: #D2D5DD;
+      text-decoration: none;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .toolbar a:hover {
+      color: #FFFFFF;
+      border-color: rgba(255,255,255,0.35);
+    }
+
+    .toolbar button {
+      background: #9E6367;
+      color: #FAFAFB;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pages-wrap {
+      padding: 20px 0 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .sheet {
+      width: 210mm;
+      height: 297mm;
+      background: var(--paper);
+      padding: 13mm 15mm 12mm;
+      box-shadow: 0 18px 48px rgba(18, 19, 22, 0.14);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .sheet:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .sheet::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3.5mm;
+      background: linear-gradient(90deg, #1C1D20 0%, #5E626B 55%, #9E6367 100%);
+    }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+      font-size: 10.5px;
+      color: var(--subtle);
+    }
+
+    .sheet-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      margin-top: 10px;
+      font-size: 10px;
+      color: var(--subtle);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+    }
+
+    .badge-rose {
+      background: var(--rose-soft);
+      border-color: #E2D6D7;
+      color: var(--rose);
+    }
+
+    .badge-sage {
+      background: var(--sage-soft);
+      border-color: #D5DFDA;
+      color: var(--sage);
+    }
+
+    h1, h2, h3, h4, p {
+      margin: 0;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 3px;
+      height: 13px;
+      border-radius: 2px;
+      background: var(--rose);
+    }
+
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+
+    .card-muted {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .kpi-num {
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .kpi-label {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.2px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 6.5px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    td {
+      background: #FFFFFF;
+      color: var(--muted);
+    }
+
+    .shots-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 14px;
+      flex: 1;
+    }
+
+    .shot-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      gap: 11px;
+      align-items: center;
+    }
+
+    .phone-frame {
+      width: 118px;
+      flex-shrink: 0;
+      background: #1C1D20;
+      border-radius: 18px;
+      padding: 4px;
+      box-shadow: 0 8px 20px rgba(18, 19, 22, 0.16);
+    }
+
+    .phone-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      background: #EFEFF1;
+    }
+
+    .shot-desc h3 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .shot-desc ul {
+      margin: 6px 0 0;
+      padding-left: 14px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .shot-desc li + li {
+      margin-top: 3px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .pill {
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    @media screen and (max-width: 720px) {
+      .toolbar {
+        padding: 8px 12px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .toolbar-links {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 2px;
+      }
+      .pages-wrap {
+        padding: 10px 8px 28px;
+        gap: 14px;
+      }
+      .sheet {
+        width: 100%;
+        height: auto;
+        min-height: auto;
+        padding: 18px 14px 16px;
+        overflow: visible;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .shots-grid,
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .shot-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .phone-frame {
+        width: 170px;
+        margin: 0 auto;
+      }
+      table {
+        font-size: 10.5px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .pages-wrap {
+        padding: 0;
+        gap: 0;
+      }
+      .sheet {
+        box-shadow: none;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar no-print">
+    <div style="font-size: 13px; font-weight: 600;">
+      朴喻民 · 求职作品集 <span style="color:#9E6367; margin: 0 6px;">|</span> 爱宝乐园 PWA
+    </div>
+    <div class="toolbar-links">
+      <a href="#p1">01 项目总览与选型</a>
+      <a href="#p2">02 真机界面实拍</a>
+      <a href="#p3">03 架构与技术攻坚</a>
+      <a href="#p4">04 安全与工程复盘</a>
+      <button onclick="window.print()">导出 / 打印 PDF</button>
+    </div>
+  </div>
+
+  <div class="pages-wrap">
+
+    <section id="p1" class="sheet">
+      <div>
+        <div class="sheet-header">
+          <span class="font-mono">PORTFOLIO · CASE STUDY 01</span>
+          <span>朴喻民 · 成均馆大学 经营学 (Business Administration)</span>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <div style="display:flex; gap:8px; align-items:center; margin-bottom:7px;">
+            <span class="badge badge-rose">产品设计 × 全栈实现</span>
+            <span class="badge">PWA · 跨境双端</span>
+            <span class="badge badge-sage">静奢格雷系 UI</span>
+          </div>
+          <h1 class="font-editorial" style="font-size: 25px; font-weight: 700; color: #18191B; line-height: 1.25;">
+            爱宝乐园：面向中韩异地场景的双人专属轻量化 PWA
+          </h1>
+          <p style="font-size: 12px; color: #5E626B; margin-top: 6px; line-height: 1.55;">
+            针对现有商业情侣应用“广告繁杂、强制社交、跨境访问不稳定、iOS 独立分发成本高”等痛点，完成从需求拆解、ROI 选型到全栈落地的完整闭环，以近零边际成本实现双端 iPhone 原生级安装体验。
+          </p>
+          <div style="margin-top: 8px; padding: 8px 11px; background: #F2EBEB; border: 1px solid #E2D6D7; border-radius: 10px; font-size: 11px; color: #18191B; line-height: 1.5;">
+            <strong style="color:#9E6367;">本人完成部分与 Coding Agent 协同分工：</strong>
+            <strong>100% 独立主导</strong>场景痛点调研、功能减法、PWA vs 原生/小程序 ROI 选型、中韩地图双引擎方案、3 轮视觉/动效迭代决策、SDD 验收准则编写、公网安全架构设计及端到端实测排障；<strong>驱动 Coding Agent</strong> 按 SDD 原子任务协同完成前后端代码实现。
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-num font-editorial" style="color:#9E6367;">95%+</div>
+            <div class="kpi-label">分发与运维成本压降（免 $99/年开发者账号）</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num font-editorial">4 大模块</div>
+            <div class="kpi-label">同屏看板 · 食记拍立得 · 编年录 · 共享清单</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num font-editorial">11 组 / 6 表</div>
+            <div class="kpi-label">REST API 契约与 SQLite 表结构（~4,800 行代码）</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num font-editorial" style="color:#4F5D57;">0 Error</div>
+            <div class="kpi-label">Playwright 390×844 真机视口全链路实测</div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <div class="section-title">01 需求洞察与差异化定位（不重造 IM，聚焦沉淀与陪伴）</div>
+          <div class="grid-2">
+            <div class="card-muted">
+              <div style="font-weight:700; font-size:12px; color:#18191B; margin-bottom:4px;">现有商业应用痛点</div>
+              <ul style="margin:0; padding-left:15px; font-size:11.2px; color:#5E626B; line-height:1.55;">
+                <li><strong>信息噪音与商业化过重</strong>：小恩爱、Between 等充斥广告弹窗与付费会员，破坏私密感。</li>
+                <li><strong>微信聊天易冲刷</strong>：日常约定的餐厅、电影、纪念文案很快被海量聊天记录淹没。</li>
+                <li><strong>跨境与双端壁垒</strong>：海外（韩国）与国内网络环境不同，传统地图与推送服务常有一端失效。</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div style="font-weight:700; font-size:12px; color:#18191B; margin-bottom:4px;">「爱宝乐园」核心产品策略</div>
+              <ul style="margin:0; padding-left:15px; font-size:11.2px; color:#5E626B; line-height:1.55;">
+                <li><strong>克制做减法</strong>：不重复造即时聊天，专注承接“双城状态同步、美食打卡与地点直达、时光沉淀”。</li>
+                <li><strong>情感化交互皮肤</strong>：将冰冷的软件更新日志（Release Notes）转化为“恋爱编年录”，兼顾趣味与仪式感。</li>
+                <li><strong>边缘轻量化架构</strong>：前端 React + 后端 Hono 极简耦合，本地可运行，上线可无缝迁至 Cloudflare 免费栈。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-title">02 方案选型与成本 ROI 评估（为什么选择 PWA + Hono）</div>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:20%;">方案路径</th>
+                <th style="width:17%;">年化固定成本</th>
+                <th style="width:24%;">跨境与 iOS 分发体验</th>
+                <th style="width:39%;">核心瓶颈与决策结论</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>原生 iOS App</strong><br><span style="font-size:10px;color:#8E939E;">SwiftUI + TestFlight</span></td>
+                <td>约 $99 / 年<br><span style="font-size:10px;color:#8E939E;">(苹果开发者账号)</span></td>
+                <td>支持桌面小组件与灵动岛，但每 90 天需重新上传构建</td>
+                <td>初期验证阶段固定成本高；第三方 UDID 证书存在掉签重装风险，非高频刚需不优先投入。</td>
+              </tr>
+              <tr>
+                <td><strong>微信小程序</strong><br><span style="font-size:10px;color:#8E939E;">个人主体注册</span></td>
+                <td>0 ~ 30 元 / 年</td>
+                <td>无需安装，国内打开快</td>
+                <td>个人主体无法通过“社交/日记/互动”类目审核，存在被下架封禁风险，<strong>一票否决</strong>。</td>
+              </tr>
+              <tr>
+                <td style="background:#F2EBEB;"><strong style="color:#9E6367;">自研 PWA（最终选型）</strong><br><span style="font-size:10px;color:#5E626B;">React + Hono + SQLite</span></td>
+                <td style="background:#F2EBEB;"><strong style="color:#18191B;">~0 元（本地）</strong><br><span style="font-size:10px;color:#5E626B;">上线仅需几十元域名</span></td>
+                <td style="background:#F2EBEB;">Safari“添加到主屏幕”全屏运行，改版秒级同步，无审核与掉签</td>
+                <td style="background:#F2EBEB;"><strong style="color:#18191B;">ROI 最优</strong>：满足 90%+ 核心诉求；通过 Hono 标准接口实现本地开发与 Cloudflare 边缘部署平滑切换。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <span>爱宝乐园 · 产品与全栈作品集</span>
+        <span>联系：piaoyumin123@gmail.com · 微信 PJ448966</span>
+        <span class="font-mono">PAGE 01 / 04</span>
+      </div>
+    </section>
+
+    <section id="p2" class="sheet">
+      <div style="display:flex; flex-direction:column; flex:1;">
+        <div class="sheet-header">
+          <span class="font-mono">PRODUCT SHOWCASE · 4 MOBILE SCREENS</span>
+          <span>基于 Playwright 390×844 真实运行环境采集</span>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+          <div class="section-title">03 核心业务闭环与移动端真机界面展示</div>
+          <p style="font-size: 11.5px; color: #5E626B;">
+            整体采用<strong style="color:#18191B;">静奢格雷系（Quiet Luxury All-Grey）</strong>视觉语言：云雾灰底叠加 Canvas 动态星空、斜向流星与双层柔光烟花，搭配微透磨砂拍立得卡片与衬线数字排版，兼顾高级审美与双端情绪共鸣。
+          </p>
+        </div>
+
+        <div class="shots-grid">
+          <div class="shot-item">
+            <div class="phone-frame">
+              <img data-shot="home" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="首页我们看板" />
+            </div>
+            <div class="shot-desc">
+              <span class="badge badge-rose" style="margin-bottom:5px;">Tab 01 · 我们</span>
+              <h3>异地双城同屏看板</h3>
+              <ul>
+                <li><strong>双倒计时</strong>：纪念日（97 天）与下次见面（19 天）居中直览，支持点击改期。</li>
+                <li><strong>跨时区同步</strong>：按 IANA 时区计算首尔/南宁实时时间与“慢 1 小时”时差标签，并接入 Open-Meteo 实时天气。</li>
+                <li><strong>物理特效戳一戳</strong>：支持快捷短语与自定义纸条，点击触发 9 粒子飘散 + 震动反馈，留言自动融进顶部<strong>星语弹幕</strong>。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="shot-item">
+            <div class="phone-frame">
+              <img data-shot="meals" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="食记拍立得打卡" />
+            </div>
+            <div class="shot-desc">
+              <span class="badge" style="margin-bottom:5px;">Tab 02 · 食记</span>
+              <h3>干饭拍立得与地图直达</h3>
+              <ul>
+                <li><strong>前端无损压图</strong>：利用 <code class="font-mono">Canvas</code> 自动缩放至最大边 1280px（JPEG 0.82），大幅节省带宽与存储。</li>
+                <li><strong>跨境地点联想</strong>：防抖检索餐厅名称，自动填充店名、地址与经纬度。</li>
+                <li><strong>Apple Maps 直达</strong>：点击地点标签唤起 <code class="font-mono">maps.apple.com</code>，国内走高德底图、海外走苹果地图，双端免梯子直开。</li>
+                <li><strong>双人即时互评</strong>：每张相纸底部支持互评与撤回。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="shot-item">
+            <div class="phone-frame">
+              <img data-shot="timeline" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="时光编年录时间轴" />
+            </div>
+            <div class="shot-desc">
+              <span class="badge badge-rose" style="margin-bottom:5px;">Tab 03 · 时光</span>
+              <h3>更新日志风恋爱编年录</h3>
+              <ul>
+                <li><strong>产品化隐喻</strong>：披着软件 Release Notes 的外壳，用语义版本号（<code class="font-mono">v0.1.0 → v1.0.0</code>）串联恋爱大事记。</li>
+                <li><strong>工程级标签体系</strong>：提供 <code class="font-mono">INIT / FEAT / FIX / MILESTONE</code> 四类标签，让日常复盘更有记忆点。</li>
+                <li><strong>双人共创编辑</strong>：双方均可发布新版本、上传或替换高清照片，以及随时编辑历史文案。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="shot-item">
+            <div class="phone-frame">
+              <img data-shot="checklist" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="一起共享清单" />
+            </div>
+            <div class="shot-desc">
+              <span class="badge badge-sage" style="margin-bottom:5px;">Tab 04 · 一起</span>
+              <h3>分类共享愿望清单</h3>
+              <ul>
+                <li><strong>解决聊天沉底</strong>：按“想吃 / 约会 / 观影 / 愿望”四类沉淀下次见面的共同计划。</li>
+                <li><strong>低摩擦记录</strong>：单行输入标题 + 选填备注（如具体菜品或时间约定），自动标注添加人。</li>
+                <li><strong>状态闭环</strong>：抹茶/鼠尾草绿圆框打勾完成，已完成项自动划掉并折叠归档，保持界面清爽。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <span>爱宝乐园 · 移动端交互展示</span>
+        <span>视口规格：390×844 · 适配 iPhone 刘海屏与底部安全区</span>
+        <span class="font-mono">PAGE 02 / 04</span>
+      </div>
+    </section>
+
+    <section id="p3" class="sheet">
+      <div>
+        <div class="sheet-header">
+          <span class="font-mono">ARCHITECTURE &amp; ENGINEERING</span>
+          <span>系统架构 · 跨境接口容错 · 视觉演进</span>
+        </div>
+
+        <div style="margin-bottom: 12px;">
+          <div class="section-title">04 全栈技术架构（Web Standards 驱动，支持零成本云端迁移）</div>
+          <div class="card" style="padding: 10px 12px; background: #FFFFFF;">
+            <svg viewBox="0 0 760 175" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 8 5 L 0 9 z" fill="#5E626B"/>
+                </marker>
+              </defs>
+              <rect x="10" y="16" width="215" height="142" rx="12" fill="#F2F3F5" stroke="#D5D7DE" stroke-width="1.2"/>
+              <text x="117" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#18191B">PWA 客户端 (iPhone Safari)</text>
+              <rect x="24" y="48" width="187" height="24" rx="6" fill="#FFFFFF" stroke="#E2E3E8"/>
+              <text x="117" y="64" text-anchor="middle" font-size="10.5" fill="#5E626B">React 19 + TypeScript + Tailwind v4</text>
+              <rect x="24" y="78" width="187" height="24" rx="6" fill="#FFFFFF" stroke="#E2E3E8"/>
+              <text x="117" y="94" text-anchor="middle" font-size="10.5" fill="#5E626B">Canvas 2D (星空烟花 / 粒子 / 压图)</text>
+              <rect x="24" y="108" width="187" height="24" rx="6" fill="#F2EBEB" stroke="#E2D6D7"/>
+              <text x="117" y="124" text-anchor="middle" font-size="10.5" fill="#9E6367">Service Worker + Manifest (全屏)</text>
+              <text x="117" y="148" text-anchor="middle" font-size="9.5" fill="#8E939E">Vite 6 构建 · 产物 ~89 KB gzip</text>
+
+              <line x1="225" y1="87" x2="268" y2="87" stroke="#5E626B" stroke-width="1.5" marker-end="url(#arrow)"/>
+              <text x="246" y="79" text-anchor="middle" font-size="9" fill="#5E626B">REST</text>
+
+              <rect x="272" y="16" width="205" height="142" rx="12" fill="#FAFAFB" stroke="#1C1D20" stroke-width="1.4"/>
+              <text x="374" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#18191B">Hono 轻量化 API 网关</text>
+              <rect x="286" y="48" width="177" height="24" rx="6" fill="#F2F3F5" stroke="#E2E3E8"/>
+              <text x="374" y="64" text-anchor="middle" font-size="10.5" fill="#18191B">/api/bootstrap 聚合首屏下发</text>
+              <rect x="286" y="78" width="177" height="24" rx="6" fill="#F2F3F5" stroke="#E2E3E8"/>
+              <text x="374" y="94" text-anchor="middle" font-size="10.5" fill="#18191B">跨境双引擎代理 (4s 超时熔断)</text>
+              <rect x="286" y="108" width="177" height="24" rx="6" fill="#EAEFED" stroke="#D5DFDA"/>
+              <text x="374" y="124" text-anchor="middle" font-size="10.5" fill="#4F5D57">serveStatic 静态资源与图片服务</text>
+              <text x="374" y="148" text-anchor="middle" font-size="9.5" fill="#8E939E">兼容 Node.js 与 Cloudflare Workers</text>
+
+              <line x1="477" y1="54" x2="522" y2="45" stroke="#5E626B" stroke-width="1.5" marker-end="url(#arrow)"/>
+              <line x1="477" y1="120" x2="522" y2="128" stroke="#5E626B" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+              <rect x="526" y="16" width="224" height="64" rx="10" fill="#F2F3F5" stroke="#D5D7DE"/>
+              <text x="638" y="36" text-anchor="middle" font-size="11.5" font-weight="700" fill="#18191B">持久化数据与媒体存储</text>
+              <text x="638" y="54" text-anchor="middle" font-size="10" fill="#5E626B">Node 24 SQLite (6 张表) / Cloudflare D1</text>
+              <text x="638" y="70" text-anchor="middle" font-size="10" fill="#5E626B">本地磁盘 uploads/ → Cloudflare R2</text>
+
+              <rect x="526" y="94" width="224" height="64" rx="10" fill="#F2EBEB" stroke="#E2D6D7"/>
+              <text x="638" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9E6367">外部实时服务（零强制绑卡）</text>
+              <text x="638" y="132" text-anchor="middle" font-size="10" fill="#5E626B">Open-Meteo 天气 · BigDataCloud 反查</text>
+              <text x="638" y="148" text-anchor="middle" font-size="10" fill="#5E626B">高德 POI (国内) / Photon OSM (海外)</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 12px;">
+          <div class="card">
+            <div style="font-weight:700; font-size:12px; color:#18191B; margin-bottom:5px;">难点攻坚 ①：中韩跨境网络与地图兜底</div>
+            <ul style="margin:0; padding-left:15px; font-size:11px; color:#5E626B; line-height:1.55;">
+              <li><strong>双引擎分流</strong>：服务端按坐标经纬度自动识别国内/海外，国内优先高德 POI，海外走 Photon OSM。</li>
+              <li><strong>4 秒熔断降级</strong>：外部天气与地理接口均配 <code class="font-mono">AbortSignal.timeout(4000)</code>，异常时自动沿用缓存城市并允许手动快选或标点。</li>
+              <li><strong>通用地图链接</strong>：采用 <code class="font-mono">https://maps.apple.com/?q=...&amp;ll=lat,lng</code>，保障双端 iPhone 免翻墙秒开导航。</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div style="font-weight:700; font-size:12px; color:#18191B; margin-bottom:5px;">难点攻坚 ②：3 轮视觉与动效深度调优</div>
+            <ul style="margin:0; padding-left:15px; font-size:11px; color:#5E626B; line-height:1.55;">
+              <li><strong>色板演进</strong>：从初版暖奶油手账 → 莫兰迪大地色 → 最终定稿<strong style="color:#18191B;">静奢格雷系</strong>，显著提升耐看度与信息层级。</li>
+              <li><strong>层级与动效排障</strong>：排查并修复 CSS 实底遮挡底层光晕问题，将星空、160px 长尾流星、双层大烟花与点击粒子迁至高分屏 <code class="font-mono">Canvas 2D</code>（<code class="font-mono">pointer-events: none</code> 零拦截）。</li>
+              <li><strong>按需渲染</strong>：点击特效仅在有活跃粒子时运行 <code class="font-mono">rAF</code> 循环，静止零耗电。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-title">05 数据库实体设计（6 张 SQLite 核心表）</div>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:20%;">表名</th>
+                <th style="width:36%;">核心字段</th>
+                <th style="width:44%;">业务职责与迁移机制</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-mono">app_settings</td>
+                <td class="font-mono" style="font-size:10.5px;">key, value</td>
+                <td>存储纪念日（2026-08-26）、下次见面标题与日期</td>
+              </tr>
+              <tr>
+                <td class="font-mono">members</td>
+                <td class="font-mono" style="font-size:10.5px;">id, name, city, timezone, lat, lng, temp, status, status_note</td>
+                <td>双人实时坐标、时区、天气缓存与个人状态胶囊</td>
+              </tr>
+              <tr>
+                <td class="font-mono">pokes</td>
+                <td class="font-mono" style="font-size:10.5px;">id, from_id, message, created_at</td>
+                <td>累计互戳次数、传纸条留言及历史折叠记录</td>
+              </tr>
+              <tr>
+                <td class="font-mono">meal_posts / comments</td>
+                <td class="font-mono" style="font-size:10.5px;">photo_url, caption, place_name, lat, lng / post_id, content</td>
+                <td>干饭拍立得图片、地点坐标与双人关联评论</td>
+              </tr>
+              <tr>
+                <td class="font-mono">shared_items</td>
+                <td class="font-mono" style="font-size:10.5px;">category, title, note, completed, created_by</td>
+                <td>四分类共享愿望清单与完成状态流转</td>
+              </tr>
+              <tr>
+                <td class="font-mono">chronicles / sweet_quotes</td>
+                <td class="font-mono" style="font-size:10.5px;">version, tag, event_date, title, photo_url / speaker, content</td>
+                <td>图文编年录（含 <code class="font-mono">PRAGMA table_info</code> 无损字段迁移）与星语弹幕池</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <span>爱宝乐园 · 技术架构与数据模型</span>
+        <span>技术栈：React 19 · Hono · TypeScript · Tailwind v4 · Node SQLite</span>
+        <span class="font-mono">PAGE 03 / 04</span>
+      </div>
+    </section>
+
+    <section id="p4" class="sheet">
+      <div>
+        <div class="sheet-header">
+          <span class="font-mono">SECURITY · SDD WORKFLOW · REFLECTION</span>
+          <span>公网安全架构 · 工程方法论 · 岗位能力映射</span>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <div class="section-title">06 公网部署安全方案设计（零额外成本的四道隐私防线）</div>
+          <div class="grid-2">
+            <div class="card-muted">
+              <div style="font-weight:700; font-size:12px; color:#18191B;">1. 身份隔离与 90 天免密会话</div>
+              <p style="font-size:11px; color:#5E626B; margin-top:4px;">
+                彻底关闭公开注册，服务端仅校验环境变量中的双人加密口令哈希；通过 <code class="font-mono">HttpOnly + Secure + SameSite=Lax</code> Cookie 实现 90 天免密，全量 <code class="font-mono">/api/*</code> 强制鉴权，未登录返回 401。
+              </p>
+            </div>
+            <div class="card-muted">
+              <div style="font-weight:700; font-size:12px; color:#18191B;">2. 私有照片桶与代理防盗链</div>
+              <p style="font-size:11px; color:#5E626B; margin-top:4px;">
+                避免“锁了页面但图床直链裸奔”的常见漏洞：Cloudflare R2 保持完全私有（关闭 Public Access），所有图片统一经 <code class="font-mono">/api/media/*</code> 校验登录态后流式返回。
+              </p>
+            </div>
+            <div class="card-muted">
+              <div style="font-weight:700; font-size:12px; color:#18191B;">3. 边缘传输加密与防爆破收录</div>
+              <p style="font-size:11px; color:#5E626B; margin-top:4px;">
+                全站强制 HTTPS（TLS 1.3）防公共 Wi-Fi 窃听；登录接口配置 10 分钟 5 次错误锁定；全局注入 <code class="font-mono">noindex, nofollow</code> 与 <code class="font-mono">robots.txt</code> 彻底屏蔽搜索引擎爬虫。
+              </p>
+            </div>
+            <div class="card-muted">
+              <div style="font-weight:700; font-size:12px; color:#18191B;">4. 数据容灾与时间点回滚</div>
+              <p style="font-size:11px; color:#5E626B; margin-top:4px;">
+                依托 Cloudflare D1 免费自带的 Time Travel 能力，即使发生误删重要时间轴回忆或清单的操作，也可按任意历史时间戳秒级回滚恢复，保障个人数字资产安全。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <div class="section-title">07 规范驱动开发（SDD）与 AI 协同交付流程</div>
+          <div class="card">
+            <p style="font-size:11.5px; color:#5E626B; margin-bottom:8px;">
+              本项目严格遵循 <strong style="color:#18191B;">Spec-Driven Development（规范驱动开发）</strong> 四阶段门禁流程，避免盲目编码与需求蔓延，核心 V1 五个原子任务累计耗时 <strong style="color:#18191B;">325.9 秒</strong> 完成并达到 100% 验收率：
+            </p>
+            <div class="grid-3">
+              <div style="background:#F2F3F5; border-radius:10px; padding:8px 10px;">
+                <div class="font-mono" style="font-size:10px; color:#9E6367; font-weight:700;">STEP 01 · EARS 建模</div>
+                <div style="font-size:11px; color:#18191B; font-weight:600; margin:2px 0;">消除模糊边界</div>
+                <div style="font-size:10.5px; color:#5E626B;">拆解 R1~R5 验收准则，明确 GPS 拒绝与外部超时兜底边界。</div>
+              </div>
+              <div style="background:#F2F3F5; border-radius:10px; padding:8px 10px;">
+                <div class="font-mono" style="font-size:10px; color:#4F5D57; font-weight:700;">STEP 02 · 文档核验</div>
+                <div style="font-size:11px; color:#18191B; font-weight:600; margin:2px 0;">权威 API 对齐</div>
+                <div style="font-size:10.5px; color:#5E626B;">通过 Context7 核验 Hono serveStatic 与 Tailwind v4 最新语法。</div>
+              </div>
+              <div style="background:#F2F3F5; border-radius:10px; padding:8px 10px;">
+                <div class="font-mono" style="font-size:10px; color:#18191B; font-weight:700;">STEP 03 · 自动化验收</div>
+                <div style="font-size:11px; color:#18191B; font-weight:600; margin:2px 0;">端到端零报错闭环</div>
+                <div style="font-size:10.5px; color:#5E626B;">curl 接口冒烟 + Playwright 390×844 实测，修复 SQLite 引号语法等问题。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-title">08 经管视角复盘与岗位胜任力迁移</div>
+          <div class="card" style="background: #F2F3F5; margin-bottom: 12px;">
+            <p style="font-size:11.5px; color:#18191B; line-height:1.65;">
+              作为<strong>成均馆大学经营学（Business Administration）</strong>在读生，我在该项目中将<strong>商业成本意识</strong>与<strong>全栈工程落地能力</strong>结合：在立项前通过 ROI 对比放弃高成本原生方案；在开发中以“真实使用率”为导向做减法、快速响应反馈完成 4 轮视觉与交互迭代。该能力可直接迁移至<strong>软件/商务项目助理、产品助理、跨境电商运营及企业数字化推进</strong>等岗位，成为连接业务需求与技术交付的高效桥梁。
+            </p>
+            <div class="pill-list">
+              <span class="pill">需求拆解与 PRD 规范编写</span>
+              <span class="pill">技术选型与成本 ROI 评估</span>
+              <span class="pill">前后端全栈原型快速交付</span>
+              <span class="pill">AI 辅助工程化提效 (SDD)</span>
+              <span class="pill">中韩双语与跨境场景洞察</span>
+            </div>
+          </div>
+
+          <div style="background:#1C1D20; color:#FAFAFB; border-radius:14px; padding:13px 16px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div class="font-editorial" style="font-size:16px; font-weight:700;">朴喻民 · 作品集完结</div>
+              <div style="font-size:11px; color:#D2D5DD; margin-top:2px;">
+                韩国成均馆大学（SKKU）· 经营学本科在读 · 可胜任产品/项目助理与经管数字化相关实习
+              </div>
+            </div>
+            <div style="text-align:right; font-size:11px; line-height:1.6;">
+              <div>邮箱：<span class="font-mono">piaoyumin123@gmail.com</span></div>
+              <div>微信：<span class="font-mono">PJ448966</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <span>爱宝乐园 · 安全方案与个人复盘</span>
+        <span>感谢审阅 · 期待进一步沟通交流</span>
+        <span class="font-mono">PAGE 04 / 04</span>
+      </div>
+    </section>
+
+  </div>
+<script src="assets/shot_home.js"></script>
+<script src="assets/shot_meals.js"></script>
+<script src="assets/shot_timeline.js"></script>
+<script src="assets/shot_checklist.js"></script>
+</body>
+</html>
