@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dawang · 作品集｜爱宝乐园 跨境双人 PWA 产品与全栈实现</title>
+  <title>Dawang · AI Builder 作品集总览｜多项目工程与全栈代表作</title>
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <style>
     @page {
@@ -357,6 +357,12 @@
       color: var(--ink);
     }
 
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
     @media screen and (max-width: 720px) {
       .toolbar {
         padding: 8px 12px;
@@ -384,7 +390,8 @@
       }
       .shots-grid,
       .grid-2,
-      .grid-3 {
+      .grid-3,
+      .overview-grid {
         grid-template-columns: 1fr;
       }
       .shot-item {
@@ -420,87 +427,100 @@
 </head>
 <body>
 
-  <!-- 网页端悬浮工具条 -->
+  <!-- 网页端悬浮工具条：多项目导航 -->
   <div class="toolbar no-print">
     <div style="font-size: 13px; font-weight: 600;">
-      Dawang · 工程作品集 <span style="color:#9E6367; margin: 0 6px;">|</span> Featured Projects &amp; Case Study 01
+      Dawang · AI Builder <span style="color:#9E6367; margin: 0 6px;">|</span> 4 Core Shipped Projects
     </div>
     <div class="toolbar-links">
-      <a href="#overview">00 核心项目总览</a>
-      <a href="#p1">01 爱宝乐园 PWA</a>
-      <a href="#p2">02 真机界面实拍</a>
-      <a href="#p3">03 架构与技术攻坚</a>
-      <a href="#p4">04 安全与工程复盘</a>
-      <a href="./demo/" style="background:#1C1D20; border-color:#9E6367; color:#FAFAFB; font-weight:600;">在线体验 Demo ↗</a>
-      <button onclick="window.print()">导出 / 打印 PDF</button>
+      <a href="#overview">总览</a>
+      <a href="https://c9-draftmind.vercel.app/" target="_blank">C9 DraftMind ↗</a>
+      <a href="https://github.com/piaoyumin123-droid/otc-fund-cloud-mcp" target="_blank">OTC Fund MCP ↗</a>
+      <a href="https://piaoyumin123-droid.github.io/sanguo-mouyi-advisor/demo.html" target="_blank">三国谋弈 HUD ↗</a>
+      <a href="./demo/" style="background:#1C1D20; border-color:#9E6367; color:#FAFAFB; font-weight:600;">爱宝乐园 Demo ↗</a>
+      <a href="#p1">Case Study #01</a>
+      <button onclick="window.print()">导出 PDF</button>
     </div>
   </div>
 
   <div class="pages-wrap">
 
-    <!-- ==================== OVERVIEW: 核心工程项目总览 ==================== -->
+    <!-- ==================== OVERVIEW: AI Builder 总览页首屏 ==================== -->
     <section id="overview" class="no-print" style="width:210mm; max-width:100%; background:#FFFFFF; border-radius:12px; padding:22px 26px; box-shadow:0 6px 24px rgba(24,25,27,0.06); border:1px solid #E8E9EE;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
         <div>
-          <div class="font-mono" style="font-size:11px; color:#9E6367; letter-spacing:0.06em;">PORTFOLIO OVERVIEW · FEATURED ENGINEERING PROJECTS</div>
-          <h2 class="font-editorial" style="margin:4px 0 0; font-size:20px; color:#18191B;">Dawang · 核心工程代表作总览</h2>
+          <div class="font-mono" style="font-size:11px; color:#9E6367; letter-spacing:0.06em;">AI BUILDER · FULL-STACK &amp; AGENT SYSTEMS</div>
+          <h2 class="font-editorial" style="margin:4px 0 6px; font-size:22px; color:#18191B;">Dawang · AI Builder 核心代表作总览</h2>
+          <p style="margin:0; font-size:12.5px; color:#5E626B; max-width:520px; line-height:1.5;">
+            专注 AI Agent 编排、量化 MCP 服务、macOS 低延迟视觉识别与全栈产品落地 — 4 个主打项目均配有可验证在线 Demo、Benchmark 脚本与绿色 CI。
+          </p>
         </div>
-        <div style="display:flex; gap:10px; font-size:12px;">
-          <a href="https://github.com/piaoyumin123-droid" target="_blank" style="color:#18191B; text-decoration:none; border:1px solid #D5D7DE; padding:5px 11px; border-radius:999px; font-weight:600;">GitHub 主页 ↗</a>
-          <a href="mailto:piaoyumin123@gmail.com" style="color:#9E6367; text-decoration:none; border:1px solid #E2D6D7; background:#F8F3F3; padding:5px 11px; border-radius:999px; font-weight:600;">联系邮箱</a>
+        <div style="display:flex; gap:8px; font-size:12px; flex-shrink:0;">
+          <a href="https://github.com/piaoyumin123-droid" target="_blank" style="color:#18191B; text-decoration:none; border:1px solid #D5D7DE; padding:5px 12px; border-radius:999px; font-weight:600;">GitHub 主页 ↗</a>
+          <a href="mailto:piaoyumin123@gmail.com" style="color:#9E6367; text-decoration:none; border:1px solid #E2D6D7; background:#F8F3F3; padding:5px 12px; border-radius:999px; font-weight:600;">联系邮箱</a>
         </div>
       </div>
 
-      <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px;">
-        <div style="border:1px solid #E5E7EB; border-radius:10px; padding:13px 15px; background:#FAFAFB;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <strong style="font-size:14px; color:#18191B;">C9 DraftMind</strong>
+      <div class="overview-grid">
+        <div style="border:1px solid #E5E7EB; border-radius:10px; padding:14px 16px; background:#FAFAFB;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px;">
+            <strong style="font-size:14px; color:#18191B;">c9-draftmind</strong>
             <span class="font-mono" style="font-size:10.5px; color:#3B6E5C; background:#ECF5F1; padding:2px 7px; border-radius:999px;">Next.js · Python · CI ✓</span>
           </div>
-          <p style="margin:0 0 10px; font-size:12px; color:#5E626B; line-height:1.5;">Cloud9 × JetBrains 2026 黑客松作品：英雄联盟职业战队宏观情报分析与无畏征召（Fearless Draft）BP 辅助决策工作台。</p>
-          <div style="display:flex; gap:10px; font-size:12px; font-weight:600;">
+          <p style="margin:0 0 10px; font-size:12px; color:#5E626B; line-height:1.55;">
+            <strong style="color:#18191B;">硬核指标：</strong>Cloud9 × JetBrains 2026 黑客松作品，Vitest + GitHub Actions 全绿 CI，支持无畏征召（Fearless Draft）BP 实时胜率与宏观情报分析。
+          </p>
+          <div style="display:flex; gap:12px; font-size:12px; font-weight:600;">
             <a href="https://c9-draftmind.vercel.app/" target="_blank" style="color:#9E6367; text-decoration:none;">Live Demo ↗</a>
             <a href="https://github.com/piaoyumin123-droid/c9-draftmind" target="_blank" style="color:#5E626B; text-decoration:none;">GitHub 仓库</a>
           </div>
         </div>
 
-        <div style="border:1px solid #E5E7EB; border-radius:10px; padding:13px 15px; background:#FAFAFB;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <strong style="font-size:14px; color:#18191B;">三国谋弈 · 实时策略 HUD</strong>
-            <span class="font-mono" style="font-size:10.5px; color:#3B6E5C; background:#ECF5F1; padding:2px 7px; border-radius:999px;">Swift · Python · CI ✓</span>
+        <div style="border:1px solid #E5E7EB; border-radius:10px; padding:14px 16px; background:#FAFAFB;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px;">
+            <strong style="font-size:14px; color:#18191B;">otc-fund-cloud-mcp</strong>
+            <span class="font-mono" style="font-size:10.5px; color:#3B6E5C; background:#ECF5F1; padding:2px 7px; border-radius:999px;">Python · MCP · CI ✓</span>
           </div>
-          <p style="margin:0 0 10px; font-size:12px; color:#5E626B; line-height:1.5;">macOS ScreenCaptureKit + 向量化 ZNCC &lt;1ms 牌面识别浮窗，搭配 35,960 全组合算牌与 ICM 博弈量化决策引擎。</p>
-          <div style="display:flex; gap:10px; font-size:12px; font-weight:600;">
-            <a href="https://piaoyumin123-droid.github.io/sanguo-mouyi-advisor/demo.html" target="_blank" style="color:#9E6367; text-decoration:none;">交互沙盒 ↗</a>
-            <a href="https://github.com/piaoyumin123-droid/sanguo-mouyi-advisor" target="_blank" style="color:#5E626B; text-decoration:none;">GitHub 仓库</a>
-          </div>
-        </div>
-
-        <div style="border:1px solid #E5E7EB; border-radius:10px; padding:13px 15px; background:#FAFAFB;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <strong style="font-size:14px; color:#18191B;">OTC Fund Quant Cloud MCP</strong>
-            <span class="font-mono" style="font-size:10.5px; color:#3B6E5C; background:#ECF5F1; padding:2px 7px; border-radius:999px;">Python · MCP · Docker</span>
-          </div>
-          <p style="margin:0 0 10px; font-size:12px; color:#5E626B; line-height:1.5;">场外公募基金短周期量化云端远程 MCP 服务端，内置多源行情降级、/tmp 原子缓存与 7 天惩罚性赎回费风控红线。</p>
-          <div style="display:flex; gap:10px; font-size:12px; font-weight:600;">
+          <p style="margin:0 0 10px; font-size:12px; color:#5E626B; line-height:1.55;">
+            <strong style="color:#18191B;">硬核指标：</strong>云端场外基金量化 MCP 服务，/tmp 原子缓存 + 多源行情自动降级 + &gt;22% 巨额赎回过滤，6 项离线单测 0.003s 全绿。
+          </p>
+          <div style="display:flex; gap:12px; font-size:12px; font-weight:600;">
             <a href="https://github.com/piaoyumin123-droid/otc-fund-cloud-mcp" target="_blank" style="color:#9E6367; text-decoration:none;">GitHub 仓库 ↗</a>
             <a href="https://github.com/piaoyumin123-droid/otc-fund-cloud-mcp/pull/1" target="_blank" style="color:#5E626B; text-decoration:none;">CI &amp; PR #1</a>
           </div>
         </div>
 
-        <div style="border:1px solid #E5E7EB; border-radius:10px; padding:13px 15px; background:#FAFAFB;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <strong style="font-size:14px; color:#18191B;">Job Hunt Platform</strong>
-            <span class="font-mono" style="font-size:10.5px; color:#5E626B; background:#EFEFF3; padding:2px 7px; border-radius:999px;">FastAPI · Playwright · SQLite</span>
+        <div style="border:1px solid #E5E7EB; border-radius:10px; padding:14px 16px; background:#FAFAFB;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px;">
+            <strong style="font-size:14px; color:#18191B;">sanguo-mouyi-advisor</strong>
+            <span class="font-mono" style="font-size:10.5px; color:#3B6E5C; background:#ECF5F1; padding:2px 7px; border-radius:999px;">Swift · Python · CI ✓</span>
           </div>
-          <p style="margin:0 0 10px; font-size:12px; color:#5E626B; line-height:1.5;">多平台招聘数据治理、岗位智能打分与半自动定制简历工作台，支持人机确认门禁与全链路台账追踪。</p>
-          <div style="display:flex; gap:10px; font-size:12px; font-weight:600;">
-            <a href="https://github.com/piaoyumin123-droid/job-hunt-platform" target="_blank" style="color:#9E6367; text-decoration:none;">GitHub 仓库 ↗</a>
+          <p style="margin:0 0 10px; font-size:12px; color:#5E626B; line-height:1.55;">
+            <strong style="color:#18191B;">硬核指标：</strong>macOS ScreenCaptureKit 实时 HUD，向量化 ZNCC 模板匹配 &lt;1ms 延迟，内置 35,960 全组合算牌与 ICM 博弈量化决策引擎。
+          </p>
+          <div style="display:flex; gap:12px; font-size:12px; font-weight:600;">
+            <a href="https://piaoyumin123-droid.github.io/sanguo-mouyi-advisor/demo.html" target="_blank" style="color:#9E6367; text-decoration:none;">交互沙盒 ↗</a>
+            <a href="https://github.com/piaoyumin123-droid/sanguo-mouyi-advisor" target="_blank" style="color:#5E626B; text-decoration:none;">GitHub 仓库</a>
+          </div>
+        </div>
+
+        <div style="border:1px solid #E5E7EB; border-radius:10px; padding:14px 16px; background:#FAFAFB;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px;">
+            <strong style="font-size:14px; color:#18191B;">everland-trip-pwa</strong>
+            <span class="font-mono" style="font-size:10.5px; color:#3B6E5C; background:#ECF5F1; padding:2px 7px; border-radius:999px;">React · PWA · CI ✓</span>
+          </div>
+          <p style="margin:0 0 10px; font-size:12px; color:#5E626B; line-height:1.55;">
+            <strong style="color:#18191B;">硬核指标：</strong>中韩跨境双人轻量化 PWA，Canvas 2D 3 轮帧率优化 + 中韩双地图引擎切换，零应用商店抽成与 0 报错在线 Demo。
+          </p>
+          <div style="display:flex; gap:12px; font-size:12px; font-weight:600;">
+            <a href="./demo/" style="color:#9E6367; text-decoration:none;">在线体验 Demo ↗</a>
+            <a href="#p1" style="color:#5E626B; text-decoration:none;">深度拆解 ↓</a>
+            <a href="https://github.com/piaoyumin123-droid/everland-trip-pwa" target="_blank" style="color:#5E626B; text-decoration:none;">GitHub 仓库</a>
           </div>
         </div>
       </div>
 
-      <div style="margin-top:12px; padding-top:10px; border-top:1px dashed #E2E3E8; font-size:12px; color:#5E626B; display:flex; justify-content:space-between; align-items:center;">
+      <div style="margin-top:12px; padding-top:10px; border-top:1px dashed #E2E3E8; font-size:12px; color:#5E626B; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
         <span>↓ 下方为 <strong>Case Study #01</strong>：《爱宝乐园》跨境双人轻量化 PWA 产品设计与全栈实现深度拆解</span>
         <a href="#p1" style="color:#9E6367; text-decoration:none; font-weight:600;">开始阅读 ↓</a>
       </div>
