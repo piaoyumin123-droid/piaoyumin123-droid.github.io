@@ -51,50 +51,279 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
-    /* 网页浏览顶部悬浮控制条（打印隐藏） */
+    /* 网页浏览顶部悬浮控制条（Linear/Vercel 极简磨砂风，打印隐藏） */
     .toolbar {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(24, 25, 27, 0.92);
-      backdrop-filter: blur(10px);
+      background: rgba(10, 10, 12, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       color: #FAFAFB;
-      padding: 10px 24px;
+      padding: 12px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
     }
 
     .toolbar-links {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
     }
 
     .toolbar a {
-      color: #D2D5DD;
+      color: #A1A1AA;
       text-decoration: none;
       font-size: 12px;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.14);
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
     }
 
     .toolbar a:hover {
       color: #FFFFFF;
-      border-color: rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.12);
     }
 
     .toolbar button {
-      background: #9E6367;
-      color: #FAFAFB;
+      background: #FAFAFB;
+      color: #0A0A0C;
       border: none;
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .toolbar button:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    /* Linear/Vercel 风格 AI Builder 首屏展厅 */
+    .hero-showcase {
+      width: 100%;
+      background: #0A0A0C;
+      background-image:
+        radial-gradient(ellipse 70% 50% at 50% -10%, rgba(158, 99, 103, 0.22), transparent 70%),
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+      color: #FAFAFB;
+      padding: 64px 24px 56px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      font-size: 11.5px;
+      color: #D4D4D8;
+      margin-bottom: 22px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34D399;
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.75);
+    }
+
+    .hero-title {
+      font-size: clamp(32px, 5vw, 50px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      color: #FFFFFF;
+      margin: 0 0 16px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(180deg, #FFFFFF 20%, #A1A1AA 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #A1A1AA;
+      max-width: 620px;
+      margin: 0 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 44px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #0A0A0C;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(255,255,255,0.16);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #E4E4E7;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.09);
+      border-color: rgba(255,255,255,0.24);
+      color: #FFFFFF;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .bento-card {
+      position: relative;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.045);
+    }
+
+    .bento-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .bento-name {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .ci-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: #6EE7B7;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.24);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .bento-metric {
+      font-size: 12px;
+      color: #E4E4E7;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+    }
+
+    .bento-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #A1A1AA;
+      margin: 0 0 16px;
+    }
+
+    .bento-links {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .bento-links a {
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .link-accent {
+      color: #FFFFFF;
+    }
+
+    .link-accent:hover {
+      color: #E2A8AC;
+    }
+
+    .link-muted {
+      color: #71717A;
+    }
+
+    .link-muted:hover {
+      color: #D4D4D8;
+    }
+
+    .hero-divider {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      color: #71717A;
     }
 
     .pages-wrap {
@@ -391,8 +620,12 @@
       .shots-grid,
       .grid-2,
       .grid-3,
-      .overview-grid {
+      .overview-grid,
+      .bento-grid {
         grid-template-columns: 1fr;
+      }
+      .hero-showcase {
+        padding: 36px 16px 32px;
       }
       .shot-item {
         flex-direction: column;
@@ -429,102 +662,114 @@
 
   <!-- 网页端悬浮工具条：多项目导航 -->
   <div class="toolbar no-print">
-    <div style="font-size: 13px; font-weight: 600;">
-      Dawang · AI Builder <span style="color:#9E6367; margin: 0 6px;">|</span> 4 Core Shipped Projects
+    <div style="font-size: 13px; font-weight: 600; letter-spacing: -0.01em;">
+      Dawang <span style="color:#52525B; margin: 0 6px;">/</span> <span style="color:#A1A1AA; font-weight:500;">AI Builder</span>
     </div>
     <div class="toolbar-links">
-      <a href="#overview">总览</a>
-      <a href="https://c9-draftmind.vercel.app/" target="_blank">C9 DraftMind ↗</a>
-      <a href="https://github.com/piaoyumin123-droid/otc-fund-cloud-mcp" target="_blank">OTC Fund MCP ↗</a>
-      <a href="https://piaoyumin123-droid.github.io/sanguo-mouyi-advisor/demo.html" target="_blank">三国谋弈 HUD ↗</a>
-      <a href="./demo/" style="background:#1C1D20; border-color:#9E6367; color:#FAFAFB; font-weight:600;">爱宝乐园 Demo ↗</a>
+      <a href="#overview">Overview</a>
+      <a href="https://c9-draftmind.vercel.app/" target="_blank">c9-draftmind ↗</a>
+      <a href="https://github.com/piaoyumin123-droid/otc-fund-cloud-mcp" target="_blank">otc-fund-mcp ↗</a>
+      <a href="https://piaoyumin123-droid.github.io/sanguo-mouyi-advisor/demo.html" target="_blank">sanguo-hud ↗</a>
+      <a href="./demo/">everland-pwa ↗</a>
       <a href="#p1">Case Study #01</a>
       <button onclick="window.print()">导出 PDF</button>
     </div>
   </div>
 
+  <!-- ==================== OVERVIEW: Linear/Vercel 风格 AI Builder 首屏 ==================== -->
+  <section id="overview" class="hero-showcase no-print">
+    <div class="hero-inner">
+      <div class="status-pill font-mono">
+        <span class="status-dot"></span>
+        <span>AI BUILDER · 4 CI-VERIFIED SHIPPED PROJECTS</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span>Dawang — 把想法直接做成</span><br />
+        <span>可运行产品的 AI Builder.</span>
+      </h1>
+
+      <p class="hero-sub">
+        专注 AI Agent 编排、量化 MCP 服务端、macOS 低延迟视觉识别与全栈产品落地。以下 4 个核心代表作均附可验证在线 Demo、量化 Benchmark 与绿色 CI。
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn-primary" href="https://github.com/piaoyumin123-droid" target="_blank">浏览 GitHub 主页 ↗</a>
+        <a class="btn-ghost" href="mailto:piaoyumin123@gmail.com">联系邮箱 · piaoyumin123@gmail.com</a>
+        <a class="btn-ghost" href="#p1">阅读 Case Study #01 ↓</a>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card">
+          <div>
+            <div class="bento-top">
+              <span class="bento-name">c9-draftmind</span>
+              <span class="ci-tag font-mono">Next.js · Python · CI ✓</span>
+            </div>
+            <div class="bento-metric font-mono">Cloud9 × JetBrains 2026 · Vitest + Actions 全绿</div>
+            <p class="bento-desc">英雄联盟职业战队宏观情报分析与无畏征召（Fearless Draft）BP 辅助决策工作台。</p>
+          </div>
+          <div class="bento-links">
+            <a class="link-accent" href="https://c9-draftmind.vercel.app/" target="_blank">Live Demo ↗</a>
+            <a class="link-muted" href="https://github.com/piaoyumin123-droid/c9-draftmind" target="_blank">GitHub 仓库</a>
+          </div>
+        </div>
+
+        <div class="bento-card">
+          <div>
+            <div class="bento-top">
+              <span class="bento-name">otc-fund-cloud-mcp</span>
+              <span class="ci-tag font-mono">Python · MCP · CI ✓</span>
+            </div>
+            <div class="bento-metric font-mono">6 项离线单测 0.003s · 多源降级 + &gt;22% 巨额赎回过滤</div>
+            <p class="bento-desc">云端场外基金量化远程 MCP 服务端，内置 /tmp 原子缓存与 7 天惩罚性赎回费风控红线。</p>
+          </div>
+          <div class="bento-links">
+            <a class="link-accent" href="https://github.com/piaoyumin123-droid/otc-fund-cloud-mcp" target="_blank">GitHub 仓库 ↗</a>
+            <a class="link-muted" href="https://github.com/piaoyumin123-droid/otc-fund-cloud-mcp/pull/1" target="_blank">CI &amp; PR #1</a>
+          </div>
+        </div>
+
+        <div class="bento-card">
+          <div>
+            <div class="bento-top">
+              <span class="bento-name">sanguo-mouyi-advisor</span>
+              <span class="ci-tag font-mono">Swift · Python · CI ✓</span>
+            </div>
+            <div class="bento-metric font-mono">向量化 ZNCC &lt;1ms 延迟 · 35,960 全组合 ICM 引擎</div>
+            <p class="bento-desc">macOS ScreenCaptureKit 实时屏幕识别浮窗 HUD，搭配全组合算牌与博弈量化决策引擎。</p>
+          </div>
+          <div class="bento-links">
+            <a class="link-accent" href="https://piaoyumin123-droid.github.io/sanguo-mouyi-advisor/demo.html" target="_blank">交互沙盒 ↗</a>
+            <a class="link-muted" href="https://github.com/piaoyumin123-droid/sanguo-mouyi-advisor" target="_blank">GitHub 仓库</a>
+          </div>
+        </div>
+
+        <div class="bento-card">
+          <div>
+            <div class="bento-top">
+              <span class="bento-name">everland-trip-pwa</span>
+              <span class="ci-tag font-mono">React · PWA · CI ✓</span>
+            </div>
+            <div class="bento-metric font-mono">Canvas 2D 3 轮帧率优化 · 中韩双地图引擎 · 0 报错</div>
+            <p class="bento-desc">面向中韩异地场景的双人专属轻量化 PWA，零应用商店抽成实现原生级安装体验。</p>
+          </div>
+          <div class="bento-links">
+            <a class="link-accent" href="./demo/">在线体验 Demo ↗</a>
+            <a class="link-muted" href="#p1">深度拆解 ↓</a>
+            <a class="link-muted" href="https://github.com/piaoyumin123-droid/everland-trip-pwa" target="_blank">GitHub 仓库</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-divider">
+        <span>↓ 下方为 <strong style="color:#E4E4E7;">Case Study #01</strong>：《爱宝乐园》跨境双人轻量化 PWA 产品设计与全栈实现深度拆解（支持一键导出 4 页 A4 PDF）</span>
+        <a href="#p1" style="color:#FFFFFF; text-decoration:none; font-weight:600;">开始阅读 ↓</a>
+      </div>
+    </div>
+  </section>
+
   <div class="pages-wrap">
-
-    <!-- ==================== OVERVIEW: AI Builder 总览页首屏 ==================== -->
-    <section id="overview" class="no-print" style="width:210mm; max-width:100%; background:#FFFFFF; border-radius:12px; padding:22px 26px; box-shadow:0 6px 24px rgba(24,25,27,0.06); border:1px solid #E8E9EE;">
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
-        <div>
-          <div class="font-mono" style="font-size:11px; color:#9E6367; letter-spacing:0.06em;">AI BUILDER · FULL-STACK &amp; AGENT SYSTEMS</div>
-          <h2 class="font-editorial" style="margin:4px 0 6px; font-size:22px; color:#18191B;">Dawang · AI Builder 核心代表作总览</h2>
-          <p style="margin:0; font-size:12.5px; color:#5E626B; max-width:520px; line-height:1.5;">
-            专注 AI Agent 编排、量化 MCP 服务、macOS 低延迟视觉识别与全栈产品落地 — 4 个主打项目均配有可验证在线 Demo、Benchmark 脚本与绿色 CI。
-          </p>
-        </div>
-        <div style="display:flex; gap:8px; font-size:12px; flex-shrink:0;">
-          <a href="https://github.com/piaoyumin123-droid" target="_blank" style="color:#18191B; text-decoration:none; border:1px solid #D5D7DE; padding:5px 12px; border-radius:999px; font-weight:600;">GitHub 主页 ↗</a>
-          <a href="mailto:piaoyumin123@gmail.com" style="color:#9E6367; text-decoration:none; border:1px solid #E2D6D7; background:#F8F3F3; padding:5px 12px; border-radius:999px; font-weight:600;">联系邮箱</a>
-        </div>
-      </div>
-
-      <div class="overview-grid">
-        <div style="border:1px solid #E5E7EB; border-radius:10px; padding:14px 16px; background:#FAFAFB;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px;">
-            <strong style="font-size:14px; color:#18191B;">c9-draftmind</strong>
-            <span class="font-mono" style="font-size:10.5px; color:#3B6E5C; background:#ECF5F1; padding:2px 7px; border-radius:999px;">Next.js · Python · CI ✓</span>
-          </div>
-          <p style="margin:0 0 10px; font-size:12px; color:#5E626B; line-height:1.55;">
-            <strong style="color:#18191B;">硬核指标：</strong>Cloud9 × JetBrains 2026 黑客松作品，Vitest + GitHub Actions 全绿 CI，支持无畏征召（Fearless Draft）BP 实时胜率与宏观情报分析。
-          </p>
-          <div style="display:flex; gap:12px; font-size:12px; font-weight:600;">
-            <a href="https://c9-draftmind.vercel.app/" target="_blank" style="color:#9E6367; text-decoration:none;">Live Demo ↗</a>
-            <a href="https://github.com/piaoyumin123-droid/c9-draftmind" target="_blank" style="color:#5E626B; text-decoration:none;">GitHub 仓库</a>
-          </div>
-        </div>
-
-        <div style="border:1px solid #E5E7EB; border-radius:10px; padding:14px 16px; background:#FAFAFB;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px;">
-            <strong style="font-size:14px; color:#18191B;">otc-fund-cloud-mcp</strong>
-            <span class="font-mono" style="font-size:10.5px; color:#3B6E5C; background:#ECF5F1; padding:2px 7px; border-radius:999px;">Python · MCP · CI ✓</span>
-          </div>
-          <p style="margin:0 0 10px; font-size:12px; color:#5E626B; line-height:1.55;">
-            <strong style="color:#18191B;">硬核指标：</strong>云端场外基金量化 MCP 服务，/tmp 原子缓存 + 多源行情自动降级 + &gt;22% 巨额赎回过滤，6 项离线单测 0.003s 全绿。
-          </p>
-          <div style="display:flex; gap:12px; font-size:12px; font-weight:600;">
-            <a href="https://github.com/piaoyumin123-droid/otc-fund-cloud-mcp" target="_blank" style="color:#9E6367; text-decoration:none;">GitHub 仓库 ↗</a>
-            <a href="https://github.com/piaoyumin123-droid/otc-fund-cloud-mcp/pull/1" target="_blank" style="color:#5E626B; text-decoration:none;">CI &amp; PR #1</a>
-          </div>
-        </div>
-
-        <div style="border:1px solid #E5E7EB; border-radius:10px; padding:14px 16px; background:#FAFAFB;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px;">
-            <strong style="font-size:14px; color:#18191B;">sanguo-mouyi-advisor</strong>
-            <span class="font-mono" style="font-size:10.5px; color:#3B6E5C; background:#ECF5F1; padding:2px 7px; border-radius:999px;">Swift · Python · CI ✓</span>
-          </div>
-          <p style="margin:0 0 10px; font-size:12px; color:#5E626B; line-height:1.55;">
-            <strong style="color:#18191B;">硬核指标：</strong>macOS ScreenCaptureKit 实时 HUD，向量化 ZNCC 模板匹配 &lt;1ms 延迟，内置 35,960 全组合算牌与 ICM 博弈量化决策引擎。
-          </p>
-          <div style="display:flex; gap:12px; font-size:12px; font-weight:600;">
-            <a href="https://piaoyumin123-droid.github.io/sanguo-mouyi-advisor/demo.html" target="_blank" style="color:#9E6367; text-decoration:none;">交互沙盒 ↗</a>
-            <a href="https://github.com/piaoyumin123-droid/sanguo-mouyi-advisor" target="_blank" style="color:#5E626B; text-decoration:none;">GitHub 仓库</a>
-          </div>
-        </div>
-
-        <div style="border:1px solid #E5E7EB; border-radius:10px; padding:14px 16px; background:#FAFAFB;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px;">
-            <strong style="font-size:14px; color:#18191B;">everland-trip-pwa</strong>
-            <span class="font-mono" style="font-size:10.5px; color:#3B6E5C; background:#ECF5F1; padding:2px 7px; border-radius:999px;">React · PWA · CI ✓</span>
-          </div>
-          <p style="margin:0 0 10px; font-size:12px; color:#5E626B; line-height:1.55;">
-            <strong style="color:#18191B;">硬核指标：</strong>中韩跨境双人轻量化 PWA，Canvas 2D 3 轮帧率优化 + 中韩双地图引擎切换，零应用商店抽成与 0 报错在线 Demo。
-          </p>
-          <div style="display:flex; gap:12px; font-size:12px; font-weight:600;">
-            <a href="./demo/" style="color:#9E6367; text-decoration:none;">在线体验 Demo ↗</a>
-            <a href="#p1" style="color:#5E626B; text-decoration:none;">深度拆解 ↓</a>
-            <a href="https://github.com/piaoyumin123-droid/everland-trip-pwa" target="_blank" style="color:#5E626B; text-decoration:none;">GitHub 仓库</a>
-          </div>
-        </div>
-      </div>
-
-      <div style="margin-top:12px; padding-top:10px; border-top:1px dashed #E2E3E8; font-size:12px; color:#5E626B; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-        <span>↓ 下方为 <strong>Case Study #01</strong>：《爱宝乐园》跨境双人轻量化 PWA 产品设计与全栈实现深度拆解</span>
-        <a href="#p1" style="color:#9E6367; text-decoration:none; font-weight:600;">开始阅读 ↓</a>
-      </div>
-    </section>
 
     <!-- ==================== PAGE 1: 项目总览与产品策略 ==================== -->
     <section id="p1" class="sheet">
